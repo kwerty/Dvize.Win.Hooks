@@ -1,4 +1,5 @@
 ﻿using Kwerty.DviZe.Workers;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Kwerty.DviZe.Win.Hooks;
@@ -11,6 +12,8 @@ internal sealed class InputHookSession(InputHookOptions options, IThreadAccessor
     static InputHookSafeHandle keyboardHookHandle;
     static InputHookSafeHandle mouseHookHandle;
     readonly int id = nextId++;
+
+    internal CancellationToken StoppingToken => Context.StoppingToken;
 
     protected override async Task OnStartingAsync(WorkerStartingContext startingContext)
     {

@@ -27,6 +27,9 @@ internal sealed class InputHookRegistration(InputHandler handler, int priority, 
         (session, sessionReleaser) = await sessionProvider.LeaseAsync(startingContext.CancellationToken).ConfigureAwait(false);
 
         await session.RegisterHandlerAsync(handler, priority).ConfigureAwait(false);
+
+        startingContext.Complete();
+        session.StoppingToken.Register(() => Context.TryStop());
     }
 
     protected override async Task OnStoppingAsync()
